@@ -1,120 +1,82 @@
 /**
- * The WeeklyData class stores and analyzes a week’s worth of numeric data.
- * This could represent steps taken, hours of sleep, money spent, screen time,
- * or any other measurable daily value.
+ * IshData stores and analyzes the number of comic issues
+ * read over a 7-day week. All data is stored privately and
+ * deep-copied to preserve encapsulation.
  */
 public class WeeklyData {
 
-    // -------------------------------------------------------------
-    // Instance Variables
-    // -------------------------------------------------------------
-    // TODO: Declare a private array to store the week’s data
-    //       Choose an appropriate type (double[] or int[])
-    //       Create other instance variables as necessary
-    
+    // 🔒 Instance Variables
+    private int[] issues;   // internal deep copy of 7 days of data
 
-
-    // -------------------------------------------------------------
-    // Constructor
-    // -------------------------------------------------------------
     /**
-     * Constructs a WeeklyData object by taking in an array of values
-     * and making a deep copy (element-by-element) into the internal array.
-     *
-     * @param input an array representing 7 days of data
+     * Constructor: accepts an external array and deep-copies it.
+     * @param data an array of 7 integers representing issues read each day
      */
-    public WeeklyData(double[] input) {
-        // TODO: (Optional) Check if input is null and handle appropriately
-        // TODO: Create a new array with the same length as input
-        // TODO: Copy each value from input into the internal data array
-        // NOTE: Do NOT do this.data = input; (that would create aliasing)
+    public WeeklyData(int[] data) {
+        issues = new int[data.length];
+        for (int i = 0; i < data.length; i++) {
+            issues[i] = data[i];   // deep copy
+        }
     }
 
-
-    // -------------------------------------------------------------
-    // getTotal
-    // -------------------------------------------------------------
     /**
-     * Calculates and returns the total of all values in the week.
-     *
-     * @return the sum of all values in the data array
+     * Calculates the total number of issues read in the week.
+     * @return total issues
      */
-    public double getTotal() {
-        // TODO: Create a variable to store the running total
-        // TODO: Use a loop to add each value in the array to the total
-        // TODO: Return the total
-        return 0.0; // replace with your calculated total
+    public int getTotal() {
+        int total = 0;
+        for (int n : issues) {
+            total += n;
+        }
+        return total;
     }
 
-
-    // -------------------------------------------------------------
-    // getAverage
-    // -------------------------------------------------------------
     /**
-     * Calculates and returns the average value for the week.
-     *
-     * @return the average of the values in the array,
-     *         or 0.0 if the array is empty
+     * Calculates the average number of issues read per day.
+     * @return average as a double
      */
     public double getAverage() {
-        // TODO: If the array length is 0, return 0.0
-        // TODO: Otherwise, divide the total by the number of elements
-        // Hint: You may call getTotal()
-        return 0.0; // replace with your calculated average
+        return (double) getTotal() / issues.length;
     }
 
-
-    // -------------------------------------------------------------
-    // getMax
-    // -------------------------------------------------------------
     /**
-     * Finds and returns the highest value in the data array.
-     *
-     * @return the maximum value
+     * Finds the highest number of issues read in a single day.
+     * @return maximum value
      */
-    public double getMax() {
-        // TODO: Assume the first value is the current maximum
-        // TODO: Loop through the rest of the array and update max as needed
-        // TODO: Return the maximum value found
-        return 0.0; // replace with the maximum value
+    public int getHighest() {
+        int max = issues[0];
+        for (int n : issues) {
+            if (n > max) {
+                max = n;
+            }
+        }
+        return max;
     }
 
-
-    // -------------------------------------------------------------
-    // getMin
-    // -------------------------------------------------------------
     /**
-     * Finds and returns the lowest value in the data array.
-     *
-     * @return the minimum value
+     * Finds the lowest number of issues read in a single day.
+     * @return minimum value
      */
-    public double getMin() {
-        // TODO: Assume the first value is the current minimum
-        // TODO: Loop through the rest of the array and update min as needed
-        // TODO: Return the minimum value found
-        return 0.0; // replace with the minimum value
+    public int getLowest() {
+        int min = issues[0];
+        for (int n : issues) {
+            if (n < min) {
+                min = n;
+            }
+        }
+        return min;
     }
 
-
-    // -------------------------------------------------------------
-    // toString
-    // -------------------------------------------------------------
     /**
-     * Returns a formatted, multi-line String showing each day’s data.
-     *
-     * Example:
-     * Day 1: 4500
-     * Day 2: 6200
-     * Day 3: 5100
-     *
-     * @return a formatted String representing the week’s data
+     * Returns a formatted multi-line string of all 7 days of data.
+     * @return formatted weekly summary
      */
-    @Override
     public String toString() {
-        // TODO: Create a StringBuilder
-        // TODO: Loop through the data array
-        // TODO: Append each value with a day label (Day 1, Day 2, etc.)
-        // TODO: Return the completed String
-        return ""; // replace with your formatted output
+        String result = "Issues Read Each Day:\n";
+        for (int i = 0; i < issues.length; i++) {
+            result += "Day " + (i + 1) + ": " + issues[i] + " issue(s)\n";
+        }
+        return result;
     }
 }
+
